@@ -108,9 +108,16 @@ const d = post.data;
 
 <script>
 	// 사이트 테마가 바뀌면 giscus iframe 에도 알린다
-	document.addEventListener('themechange', (e) => {
-		const theme = (e as CustomEvent<string>).detail === 'light' ? 'light' : 'transparent_dark';
+	const syncGiscus = () => {
+		const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'transparent_dark';
 		document.querySelector<HTMLIFrameElement>('iframe.giscus-frame')?.contentWindow?.postMessage({ giscus: { setConfig: { theme } } }, 'https://giscus.app');
+	};
+	// iframe 은 지연 로드된다. 첫 메시지를 받은 뒤부터 보내고, 그 전에 바뀐 테마는 이때 맞춘다
+	addEventListener('message', function onReady(e) {
+		if (e.origin !== 'https://giscus.app') return;
+		removeEventListener('message', onReady);
+		syncGiscus();
+		document.addEventListener('themechange', syncGiscus);
 	});
 
 	// highlight the TOC entry for the heading currently being read

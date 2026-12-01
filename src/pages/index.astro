@@ -35,7 +35,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 			</h1>
 			<p class="hero-sub">{SITE.description}</p>
 			<div class="hero-actions">
-				<a class="btn" href={`/posts/${featured.id}/`}>최신 글 읽기 <span class="btn-arrow" aria-hidden="true">→</span></a>
+				<a class="btn" href={`/posts/${posts[0].id}/`}>최신 글 읽기 <span class="btn-arrow" aria-hidden="true">→</span></a>
 				<a class="ghost" href="#index">전체 아카이브</a>
 			</div>
 		</div>
@@ -108,6 +108,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 	// hero video: fade in once frames are ready
 	const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
 	if (video) {
+		if (reduce) video.pause();
 		const show = () => video.classList.add('ready');
 		video.readyState >= 2 ? show() : video.addEventListener('loadeddata', show, { once: true });
 	}

@@ -28,7 +28,7 @@ async function collect(date, origin) {
 		access: 'private',
 		contentType: 'application/json',
 		ttlDays: 10,
-		...(previous && { ifMatch: previous.blob.etag }),
+		...(previous && { allowOverwrite: true, ifMatch: previous.blob.etag }),
 	});
 	const missing = repositories.filter((repository) => !Object.hasOwn(counts, repository) && !Object.hasOwn(stored, repository));
 	return Response.json({ collected: Object.keys(counts).length, missing }, { status: missing.length ? 502 : 200 });

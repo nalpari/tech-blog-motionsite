@@ -29,3 +29,21 @@ pnpm-debug.log*
 .agentsroom/fork-context-*.txt
 .agentsroom/transfer-context-*.txt
 .agentsroom/handoff-context-*.txt
+
+# Gortex / local agent configs
+.agents/skills/gortex-*/
+.claude/settings.json
+.claude/skills/generated/
+.cursor/mcp.json
+.cursor/rules/gortex-*.mdc
+.gemini/settings.json
+.github/copilot-instructions.md
+.omp/mcp.json
+.opencode/skills/gortex-*/
+.pi/gortex.json
+.pi/settings.json
+.rules
+.vscode/mcp.json
+CLAUDE.md
+GEMINI.md
+opencode.json
